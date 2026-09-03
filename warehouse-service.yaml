@@ -26,7 +26,9 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       properties:
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
-        spring.json.trusted.packages: "com.veteroch4k.warehouse.models.*"
+        spring.json.trusted.packages: |
+          com.veteroch4k.warehouse.models,
+          com.veteroch4k.warehouse.models.commands
         spring.json.type.mapping: >
           MaterialReservationCommand:com.veteroch4k.warehouse.models.commands.MaterialReservationCommand
     producer:
