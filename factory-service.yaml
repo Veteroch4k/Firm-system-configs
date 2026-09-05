@@ -1,5 +1,8 @@
+logging:
+  level:
+    root: INFO
+    com.veteroch4k: DEBUG
 spring:
-
   data:
     redis:
       host: ${REDIS_HOST:localhost}
@@ -33,9 +36,6 @@ spring:
     password: ${DB_PASSWORD:root}
     driver-class-name: org.postgresql.Driver
 
-  sql:
-    init:
-      mode: never
 
   jpa:
     hibernate:
