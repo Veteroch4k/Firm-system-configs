@@ -16,7 +16,10 @@ spring:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       properties:
-        spring.json.trusted.packages: "*"
+        spring.json.trusted.packages: |
+          com.veteroch4k.factory_service.models,
+          com.veteroch4k.factory_service.models.commands,
+          com.veteroch4k.factory_service.models.events
         spring.json.type.mapping: >
           OrderCreatedEvent:com.veteroch4k.factory_service.models.events.OrderCreatedEvent,
           MaterialReservedEvent:com.veteroch4k.factory_service.models.events.MaterialReservedEvent,
@@ -26,6 +29,7 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       properties:
+        spring.json.trusted.packages:  "com.veteroch4k.factory_service.models"
         spring.json.type.mapping: >
           MaterialReservationCommand:com.veteroch4k.factory_service.models.commands.MaterialReservationCommand,
           ToolReservationCommand:com.veteroch4k.factory_service.models.commands.ToolReservationCommand
