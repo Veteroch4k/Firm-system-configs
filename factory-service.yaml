@@ -9,30 +9,24 @@ spring:
       port: ${REDIS_PORT:6379}
 
   kafka:
-    bootstrap-servers: ${KAFKA_HOST:localhost}:${KAFKA_PORT:9092}
-    consumer:
-      group-id: "factory-group"
-      auto-offset-reset: earliest
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
-      properties:
-        spring.json.trusted.packages: |
-          com.veteroch4k.factory_service.models,
-          com.veteroch4k.factory_service.models.commands,
-          com.veteroch4k.factory_service.models.events
-        spring.json.type.mapping: >
-          OrderCreatedEvent:com.veteroch4k.factory_service.models.events.OrderCreatedEvent,
-          MaterialReservedEvent:com.veteroch4k.factory_service.models.events.MaterialReservedEvent,
-          ToolReservedEvent:com.veteroch4k.factory_service.models.events.ToolReservedEvent
-        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
     producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       properties:
-        spring.json.trusted.packages:  "com.veteroch4k.factory_service.models"
         spring.json.type.mapping: >
           MaterialReservationCommand:com.veteroch4k.factory_service.models.commands.MaterialReservationCommand,
+          SignOrderCommand:com.veteroch4k.factory_service.models.commands.SignOrderCommand,
           ToolReservationCommand:com.veteroch4k.factory_service.models.commands.ToolReservationCommand
+        spring.json.trusted.packages: "com.veteroch4k.factory_service.models.*"
+    consumer:
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.type.mapping: >
+          MaterialReservedEvent:com.veteroch4k.factory_service.models.events.MaterialReservedEvent,
+          OrderCreatedEvent:com.veteroch4k.factory_service.models.events.OrderCreatedEvent,
+          ToolReservedEvent:com.veteroch4k.factory_service.models.events.ToolReservedEvent
+        spring.json.trusted.packages: "com.veteroch4k.factory_service.models.*"
+      auto-offset-reset: earliest
 
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/firm_prod_db?currentSchema=factory_service
