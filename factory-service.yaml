@@ -61,7 +61,7 @@ spring:
         registration:
           keycloak:
             client-id: factory-service
-            client-secret: ZgdY6UAmTiwpYgmvXOANddIe9jeJEiO8
+            client-secret: ${client-secret}
             scope: openid
             authorization-grant-type: client_credentials
 
