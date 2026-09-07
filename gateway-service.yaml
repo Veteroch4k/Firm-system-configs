@@ -70,7 +70,7 @@ spring:
         registration:
           keycloak:
             client-id: gateway-client
-            client-secret: j0IeIEnM0OewCCll2T9uMwbk9Rwihvlk
+            client-secret: ${client-secret}
             scope: openid, profile, email, roles
             authorization-grant-type: authorization_code
             redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
