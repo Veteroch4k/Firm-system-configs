@@ -9,6 +9,60 @@ spring:
           default-filters:
             - TokenRelay=
           routes:
+            - id: order-service-docs
+              uri: lb://ORDER-SERVICE
+              predicates:
+                - Path=/order/v3/api-docs
+              filters:
+                - RewritePath=/order/v3/api-docs, /v3/api-docs
+                - SetRequestHeader=X-Forwarded-Prefix, /order
+
+            - id: factory-service-docs
+              uri: lb://FACTORY-SERVICE
+              predicates:
+                - Path=/factory/v3/api-docs
+              filters:
+                - RewritePath=/factory/v3/api-docs, /v3/api-docs
+                - SetRequestHeader=X-Forwarded-Prefix, /factory
+
+            - id: product-service-docs
+              uri: lb://PRODUCT-SERVICE
+              predicates:
+                - Path=/product/v3/api-docs
+              filters:
+                - RewritePath=/product/v3/api-docs, /v3/api-docs
+                - SetRequestHeader=X-Forwarded-Prefix, /product
+
+            - id: warehouse-service-docs
+              uri: lb://WAREHOUSE-SERVICE
+              predicates:
+                - Path=/warehouse/v3/api-docs
+              filters:
+                - RewritePath=/warehouse/v3/api-docs, /v3/api-docs
+                - SetRequestHeader=X-Forwarded-Prefix, /warehouse
+
+            - id: toolwarehouse-service-docs
+              uri: lb://TOOLWAREHOUSE-SERVICE
+              predicates:
+                - Path=/toolwarehouse/v3/api-docs
+              filters:
+                - RewritePath=/toolwarehouse/v3/api-docs, /v3/api-docs
+                - SetRequestHeader=X-Forwarded-Prefix, /toolwarehouse
+
+            - id: employers-service-docs
+              uri: lb://EMPLOYERS-SERVICE
+              predicates:
+                - Path=/employers/v3/api-docs
+              filters:
+                - RewritePath=/employers/v3/api-docs, /v3/api-docs
+                - SetRequestHeader=X-Forwarded-Prefix, /employers
+
+            - id: swagger-ui
+              uri: http://localhost:8072
+              predicates:
+                - Path=/swagger-ui/**, /v3/api-docs/**, /swagger-ui.html
+
+            # ---  Основные маршруты  ---
             - id: employers-service
               uri: lb://EMPLOYERS-SERVICE
               predicates:
