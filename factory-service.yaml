@@ -75,11 +75,33 @@ eureka:
       defaultZone: http://${EUREKA_HOST:localhost}:${EUREKA_PORT:8070}/eureka/
 
 server:
+  forward-headers-strategy: framework
   port: 8083
 
 management:
   endpoints:
     web:
       exposure:
-        include: "*"
-    enabled-by-default: true
+        include: health, info
+  endpoint:
+    health:
+      show-details: always
+  tracing:
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    resource-attributes:
+      service.name: ${spring.application.name}
+    tracing:
+      export:
+        otlp:
+          endpoint: http://otel-collector:4318/v1/traces
+    logging:
+      export:
+        otlp:
+          endpoint: http://otel-collector:4318/v1/logs
+  otlp:
+    metrics:
+      export:
+        url: http://otel-collector:4318/v1/metrics
+        enabled: true
