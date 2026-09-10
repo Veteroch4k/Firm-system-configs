@@ -93,3 +93,14 @@ management:
       exposure:
         include: "*"
     enabled-by-default: true
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    disable-swagger-default-url: true
+    path: /swagger-ui.html
+    urls:
+      - name: order-service
+        url: /order/v3/api-docs
+
