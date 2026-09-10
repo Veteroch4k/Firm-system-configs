@@ -57,11 +57,6 @@ spring:
                 - RewritePath=/employers/v3/api-docs, /v3/api-docs
                 - SetRequestHeader=X-Forwarded-Prefix, /employers
 
-            - id: swagger-ui
-              uri: http://localhost:8072
-              predicates:
-                - Path=/swagger-ui/**, /v3/api-docs/**, /swagger-ui.html
-
             # ---  Основные маршруты  ---
             - id: employers-service
               uri: lb://EMPLOYERS-SERVICE
@@ -152,9 +147,18 @@ springdoc:
   api-docs:
     enabled: true
   swagger-ui:
-    disable-swagger-default-url: true
     path: /swagger-ui.html
     urls:
       - name: order-service
         url: /order/v3/api-docs
+      - name: employers-service
+        url: /employers/v3/api-docs
+      - name: factory-service
+        url: /factory/v3/api-docs
+      - name: product-service
+        url: /product/v3/api-docs
+      - name: warehouse-service
+        url: /warehouse/v3/api-docs
+      - name: toolwarehouse-service
+        url: /toolwarehouse/v3/api-docs
 
