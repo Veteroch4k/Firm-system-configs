@@ -6,105 +6,56 @@ spring:
           discovery:
             locator:
               enabled: false
-          default-filters:
-            - TokenRelay=
-          routes:
-            - id: order-service-docs
-              uri: lb://ORDER-SERVICE
-              predicates:
-                - Path=/order/v3/api-docs
-              filters:
-                - RewritePath=/order/v3/api-docs, /v3/api-docs
-                - SetRequestHeader=X-Forwarded-Prefix, /order
+      default-filters:
+        - TokenRelay=
+        - PreserveHostHeader 
+      
+      routes:        
+        - id: employers-service
+          uri: lb://EMPLOYERS-SERVICE
+          predicates:
+            - Path=/employers/**
+          filters:
+            - StripPrefix=1
 
-            - id: factory-service-docs
-              uri: lb://FACTORY-SERVICE
-              predicates:
-                - Path=/factory/v3/api-docs
-              filters:
-                - RewritePath=/factory/v3/api-docs, /v3/api-docs
-                - SetRequestHeader=X-Forwarded-Prefix, /factory
+        - id: factory-service
+          uri: lb://FACTORY-SERVICE
+          predicates:
+            - Path=/factory/**
+          filters:
+            - StripPrefix=1
 
-            - id: product-service-docs
-              uri: lb://PRODUCT-SERVICE
-              predicates:
-                - Path=/product/v3/api-docs
-              filters:
-                - RewritePath=/product/v3/api-docs, /v3/api-docs
-                - SetRequestHeader=X-Forwarded-Prefix, /product
+        - id: order-service
+          uri: lb://ORDER-SERVICE
+          predicates:
+            - Path=/order/**
+          filters:
+            - StripPrefix=1
 
-            - id: warehouse-service-docs
-              uri: lb://WAREHOUSE-SERVICE
-              predicates:
-                - Path=/warehouse/v3/api-docs
-              filters:
-                - RewritePath=/warehouse/v3/api-docs, /v3/api-docs
-                - SetRequestHeader=X-Forwarded-Prefix, /warehouse
+        - id: product-service
+          uri: lb://PRODUCT-SERVICE
+          predicates:
+            - Path=/product/**
+          filters:
+            - StripPrefix=1
 
-            - id: toolwarehouse-service-docs
-              uri: lb://TOOLWAREHOUSE-SERVICE
-              predicates:
-                - Path=/toolwarehouse/v3/api-docs
-              filters:
-                - RewritePath=/toolwarehouse/v3/api-docs, /v3/api-docs
-                - SetRequestHeader=X-Forwarded-Prefix, /toolwarehouse
+        - id: warehouse-service
+          uri: lb://WAREHOUSE-SERVICE
+          predicates:
+            - Path=/warehouse/**
+          filters:
+            - StripPrefix=1
 
-            - id: employers-service-docs
-              uri: lb://EMPLOYERS-SERVICE
-              predicates:
-                - Path=/employers/v3/api-docs
-              filters:
-                - RewritePath=/employers/v3/api-docs, /v3/api-docs
-                - SetRequestHeader=X-Forwarded-Prefix, /employers
-
-            # ---  Основные маршруты  ---
-            - id: employers-service
-              uri: lb://EMPLOYERS-SERVICE
-              predicates:
-                - Path=/employers/**
-              filters:
-                - StripPrefix=1
-
-            - id: factory-service
-              uri: lb://FACTORY-SERVICE
-              predicates:
-                - Path=/factory/**
-              filters:
-                - StripPrefix=1
-
-            - id: order-service
-              uri: lb://ORDER-SERVICE
-              predicates:
-                - Path=/order/**
-              filters:
-                - StripPrefix=1
-                - SetRequestHeader=X-Forwarded-Prefix, /order
-
-            - id: product-service
-              uri: lb://PRODUCT-SERVICE
-              predicates:
-                - Path=/product/**
-              filters:
-                - StripPrefix=1
-
-            - id: warehouse-service
-              uri: lb://WAREHOUSE-SERVICE
-              predicates:
-                - Path=/warehouse/**
-              filters:
-                - StripPrefix=1
-
-            - id: toolwarehouse-service
-              uri: lb://TOOLWAREHOUSE-SERVICE
-              predicates:
-                - Path=/toolwarehouse/**
-              filters:
-                - StripPrefix=1
-
+        - id: toolwarehouse-service
+          uri: lb://TOOLWAREHOUSE-SERVICE
+          predicates:
+            - Path=/toolwarehouse/**
+          filters:
+            - StripPrefix=1
 
   security:
     oauth2:
-      # Шлюз также выступае в роли ресурс-сервера (чтоб проверять токены, если делаем через Postman запрос, например)
+      # Шлюз также выступает в роли ресурс-сервера (чтоб проверять токены, если делаем через Postman запрос, например)
       resourceserver:
         jwt:
           issuer-uri: http://localhost:8181/realms/firm-realm
@@ -124,6 +75,7 @@ spring:
             scope: openid, profile, email, roles
             authorization-grant-type: authorization_code
             redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
 eureka:
   instance:
     prefer-ip-address: true
@@ -166,3 +118,5 @@ springdoc:
       - name: toolwarehouse-service
         url: /toolwarehouse/v3/api-docs
 
+
+        
