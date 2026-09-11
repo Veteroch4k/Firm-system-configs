@@ -31,7 +31,7 @@ spring:
                 - Path=/order/**
               filters:
                 - StripPrefix=1
-                - AddRequestHeader=X-Forwarded-Prefix, /order
+
             - id: product-service
               uri: lb://PRODUCT-SERVICE
               predicates:
