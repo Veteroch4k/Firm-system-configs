@@ -73,26 +73,29 @@ management:
   endpoints:
     web:
       exposure:
-        include: health, info
+        include: health, info, prometheus
   endpoint:
     health:
-      show-details: always
+      show-details: when-authorized
+      probes:
+        enabled: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
   tracing:
     sampling:
-      probability: 1.0
-  opentelemetry:
-    resource-attributes:
-      service.name: ${spring.application.name}
-    tracing:
-      export:
-        otlp:
-          endpoint: http://otel-collector:4318/v1/traces
-    logging:
-      export:
-        otlp:
-          endpoint: http://otel-collector:4318/v1/logs
+      probability: ${TRACING_SAMPLING:0.1}
+
   otlp:
     metrics:
       export:
-        url: http://otel-collector:4318/v1/metrics
+        url: http://${OTEL_HOST:localhost}:${OTEL_PORT:4318}/v1/metrics
         enabled: true
+        step: 30s
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://${OTEL_HOST:localhost}:${OTEL_PORT:4318}/v1/traces
