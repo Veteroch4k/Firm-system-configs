@@ -6,51 +6,51 @@ spring:
           discovery:
             locator:
               enabled: false
-      default-filters:
-        - TokenRelay=      
-      routes:        
-        - id: employers-service
-          uri: lb://EMPLOYERS-SERVICE
-          predicates:
-            - Path=/employers/**
-          filters:
-            - StripPrefix=1
+          default-filters:
+            - TokenRelay=
+          routes:
+            - id: employers-service
+              uri: lb://EMPLOYERS-SERVICE
+              predicates:
+                - Path=/employers/**
+              filters:
+                - StripPrefix=1
 
-        - id: factory-service
-          uri: lb://FACTORY-SERVICE
-          predicates:
-            - Path=/factory/**
-          filters:
-            - StripPrefix=1
-
-        - id: order-service
-          uri: lb://ORDER-SERVICE
-          predicates:
-            - Path=/order/**
-          filters:
-            - StripPrefix=1
-
-        - id: product-service
-          uri: lb://PRODUCT-SERVICE
-          predicates:
-            - Path=/product/**
-          filters:
-            - StripPrefix=1
-
-        - id: warehouse-service
-          uri: lb://WAREHOUSE-SERVICE
-          predicates:
-            - Path=/warehouse/**
-          filters:
-            - StripPrefix=1
-
-        - id: toolwarehouse-service
-          uri: lb://TOOLWAREHOUSE-SERVICE
-          predicates:
-            - Path=/toolwarehouse/**
-          filters:
-            - StripPrefix=1
-
+            - id: factory-service
+              uri: lb://FACTORY-SERVICE
+              predicates:
+                - Path=/factory/**
+              filters:
+                - StripPrefix=1
+    
+            - id: order-service
+              uri: lb://ORDER-SERVICE
+              predicates:
+                - Path=/order/**
+              filters:
+                - StripPrefix=1
+    
+            - id: product-service
+              uri: lb://PRODUCT-SERVICE
+              predicates:
+                - Path=/product/**
+              filters:
+                - StripPrefix=1
+    
+            - id: warehouse-service
+              uri: lb://WAREHOUSE-SERVICE
+              predicates:
+                - Path=/warehouse/**
+              filters:
+                - StripPrefix=1
+    
+            - id: toolwarehouse-service
+              uri: lb://TOOLWAREHOUSE-SERVICE
+              predicates:
+                - Path=/toolwarehouse/**
+              filters:
+                - StripPrefix=1
+    
   security:
     oauth2:
       # Шлюз также выступает в роли ресурс-сервера (чтоб проверять токены, если делаем через Postman запрос, например)
@@ -100,7 +100,7 @@ springdoc:
     path: /swagger-ui.html
     oauth:
       clientId: gateway-client
-      clientSecret: ${client-secret} 
+      clientSecret: ${client-secret}
       scopes: openid, profile, email, roles
     urls:
       - name: order-service
@@ -117,4 +117,3 @@ springdoc:
         url: /toolwarehouse/v3/api-docs
 
 
-        
