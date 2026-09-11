@@ -100,10 +100,6 @@ springdoc:
     enabled: true
   swagger-ui:
     path: /swagger-ui.html
-    oauth:
-      clientId: gateway-client
-      clientSecret: ${client-secret}
-      scopes: openid, profile, email, roles
     urls:
       - name: order-service
         url: /order/v3/api-docs
