@@ -116,4 +116,11 @@ springdoc:
       - name: toolwarehouse-service
         url: /toolwarehouse/v3/api-docs
 
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.http.server.reactive: DEBUG
+    org.springframework.web.reactive: DEBUG
+    reactor.ipc.netty: DEBUG
+    reactor.netty: DEBUG
 
