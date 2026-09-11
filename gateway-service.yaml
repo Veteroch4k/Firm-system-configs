@@ -89,23 +89,38 @@ server:
   port: 8072
 
 management:
+  metrics:
+    tags:
+      application: ${spring.application.name}
   endpoints:
     web:
       exposure:
-        include: "*"
-  metrics:
-    tags:
-      application: ${spring.application.name} 
+        include: health, info, prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
   tracing:
     sampling:
-      probability: 1.0
+      probability: ${TRACING_SAMPLING:1.0}
+
   otlp:
     metrics:
       export:
         url: http://${OTEL_HOST:localhost}:${OTEL_PORT:4318}/v1/metrics
+        enabled: true
         step: 30s
+  opentelemetry:
     tracing:
-      endpoint: http://${OTEL_HOST:localhost}:${OTEL_PORT:4318}/v1/traces
+      export:
+        otlp:
+          endpoint: http://${OTEL_HOST:localhost}:${OTEL_PORT:4318}/v1/traces
 
 springdoc:
   api-docs:
