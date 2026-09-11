@@ -3,6 +3,8 @@ spring:
     gateway:
       server:
         webflux:
+          x-forwarded:
+            prefix-append: true
           discovery:
             locator:
               enabled: false
