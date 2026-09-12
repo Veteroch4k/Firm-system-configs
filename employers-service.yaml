@@ -45,14 +45,6 @@ spring:
         format_sql: true
 
 
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://localhost:8181/realms/firm-realm
-          jwk-set-uri: http://${KEYCLOAK_HOST:localhost}:${KEYCLOAK_PORT:8181}/realms/firm-realm/protocol/openid-connect/certs
-
-
 server:
   forward-headers-strategy: framework
   port: 8080
