@@ -58,7 +58,7 @@ spring:
       client:
         provider:
           keycloak:
-            authorization-uri: http://${KEYCLOAK_HOST:localhost}:${KEYCLOAK_PORT:8181}/realms/firm-realm/protocol/openid-connect/auth
+            authorization-uri: http://localhost:8080/realms/firm-realm/protocol/openid-connect/auth
             token-uri:  http://${KEYCLOAK_HOST:localhost}:${KEYCLOAK_PORT:8181}/realms/firm-realm/protocol/openid-connect/token
             jwk-set-uri:  http://${KEYCLOAK_HOST:localhost}:${KEYCLOAK_PORT:8181}/realms/firm-realm/protocol/openid-connect/certs
             user-info-uri:  http://${KEYCLOAK_HOST:localhost}:${KEYCLOAK_PORT:8181}/realms/firm-realm/protocol/openid-connect/userinfo
