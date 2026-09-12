@@ -1,8 +1,3 @@
-logging:
-  level:
-    root: INFO
-    com.veteroch4k: DEBUG
-
 spring:
   application:
     name: warehouse-service
@@ -18,7 +13,6 @@ spring:
     password: ${DB_PASSWORD:root}
 
   kafka:
-    bootstrap-servers: ${KAFKA_HOST:localhost}:${KAFKA_PORT:9092}
     producer:
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       properties:
@@ -46,53 +40,7 @@ spring:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
       ddl-auto: validate
 
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://localhost:8181/realms/firm-realm
-          jwk-set-uri: http://${KEYCLOAK_HOST:localhost}:${KEYCLOAK_PORT:8181}/realms/firm-realm/protocol/openid-connect/certs
-eureka:
-  instance:
-    prefer-ip-address: true
-  client:
-    register-with-eureka: true
-    fetch-registry: true
-    service-url:
-      defaultZone: http://${EUREKA_HOST:localhost}:${EUREKA_PORT:8070}/eureka/
-
 server:
   forward-headers-strategy: framework
   port: 8084
 
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health, info, prometheus, refresh, restart, env, loggers, mappings
-  endpoint:
-    health:
-      show-details: when-authorized
-      probes:
-        enabled: true
-  metrics:
-    tags:
-      application: ${spring.application.name}
-  tracing:
-    sampling:
-      probability: ${TRACING_SAMPLING:1.0}
-  otlp:
-    metrics:
-      export:
-        url: http://${OTEL_HOST:localhost}:${OTEL_PORT:4318}/v1/metrics
-        enabled: true
-        step: 30s
-  opentelemetry:
-    logging:
-      export:
-        otlp:
-          endpoint: http://${OTEL_HOST:localhost}:${OTEL_PORT:4318}/v1/logs
-    tracing:
-      export:
-        otlp:
-          endpoint: http://${OTEL_HOST:localhost}:${OTEL_PORT:4318}/v1/traces
