@@ -58,10 +58,10 @@ spring:
       client:
         provider:
           keycloak:
-            authorization-uri: ${AUTH_SERVER_URL:http://localhost:8181}/realms/firm-realm/protocol/openid-connect/auth
-            token-uri:  http://${KEYCLOAK_HOST:localhost}:${KEYCLOAK_PORT:8181}/realms/firm-realm/protocol/openid-connect/token
-            jwk-set-uri:  http://${KEYCLOAK_HOST:localhost}:${KEYCLOAK_PORT:8181}/realms/firm-realm/protocol/openid-connect/certs
-            user-info-uri:  http://${KEYCLOAK_HOST:localhost}:${KEYCLOAK_PORT:8181}/realms/firm-realm/protocol/openid-connect/userinfo
+            authorization-uri: ${OAUTH_FRONTEND_URL:http://localhost:8181}/realms/firm-realm/protocol/openid-connect/auth
+            token-uri: ${OAUTH_BACKEND_URL:http://keycloak:8080}/realms/firm-realm/protocol/openid-connect/token
+            jwk-set-uri: ${OAUTH_BACKEND_URL:http://keycloak:8080}/realms/firm-realm/protocol/openid-connect/certs
+            user-info-uri: ${OAUTH_BACKEND_URL:http://keycloak:8080}/realms/firm-realm/protocol/openid-connect/userinfo
             user-name-attribute: preferred_username
         registration:
           keycloak:
