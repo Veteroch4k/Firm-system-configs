@@ -48,7 +48,7 @@ spring:
       client:
         provider:
           keycloak:
-            token-uri: http://${KEYCLOAK_HOST:localhost}:${KEYCLOAK_PORT:8181}/realms/firm-realm/protocol/openid-connect/token
+            token-uri: http://${KEYCLOAK_JWK_HOST:keycloak}:${KEYCLOAK_JWK_PORT:8080}/realms/firm-realm/protocol/openid-connect/token
         registration:
           keycloak:
             client-id: factory-client
