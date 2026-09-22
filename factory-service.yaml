@@ -3,7 +3,10 @@ spring:
     redis:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
-
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
   kafka:
     producer:
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
