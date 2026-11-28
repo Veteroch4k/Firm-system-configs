@@ -4,6 +4,8 @@ logging:
     com.veteroch4k: DEBUG
     
 spring:
+  jpa:
+    open-in-view: false
   kafka:
     bootstrap-servers: ${KAFKA_HOST:localhost}:${KAFKA_PORT:9092}
 
