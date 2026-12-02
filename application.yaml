@@ -1,8 +1,8 @@
 logging:
   level:
     root: INFO
-    com.veteroch4k: DEBUG
-    
+    com.veteroch4k: INFO
+
 spring:
   jpa:
     open-in-view: false
@@ -29,7 +29,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health, info, prometheus, refresh, restart, env, loggers, mappings
+        include: health, info, prometheus
   endpoint:
     health:
       show-details: when-authorized
