@@ -1,7 +1,4 @@
 spring:
-  application:
-    name: warehouse-service
-
   sql:
     init:
       mode: never
@@ -17,30 +14,33 @@ spring:
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       properties:
         spring.json.type.mapping: >
-          MaterialReservedEvent:com.veteroch4k.warehouse.model.events.MaterialReservedEvent
-        spring.json.trusted.packages: "com.veteroch4k.warehouse.model.*"
+          MaterialReservedEvent:com.veteroch4k.warehouse.models.events.MaterialReservedEvent
+        spring.json.trusted.packages: "com.veteroch4k.warehouse.models.*"
     consumer:
       value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       properties:
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
         spring.json.type.mapping: >
-          MaterialReservationCommand:com.veteroch4k.warehouse.model.commands.MaterialReservationCommand
-        spring.json.trusted.packages: "com.veteroch4k.warehouse.model.*"
+          MaterialReservationCommand:com.veteroch4k.warehouse.models.commands.MaterialReservationCommand
+        spring.json.trusted.packages: "com.veteroch4k.warehouse.models.*"
       auto-offset-reset: earliest
-
 
   liquibase:
     enabled: true
     change-log: classpath:/db/changelog/db.migrations-master.yaml
+    default-schema: warehouse_service
+    liquibase-schema: warehouse_service
 
   jpa:
-    show-sql: true
+    show-sql: false
     hibernate:
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
       ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: warehouse_service
 
 server:
   forward-headers-strategy: framework
   port: 8084
-

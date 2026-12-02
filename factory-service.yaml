@@ -1,30 +1,22 @@
 spring:
-  data:
-    redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
-  cloud:
-    openfeign:
-      circuitbreaker:
-        enabled: true
   kafka:
     producer:
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       properties:
         spring.json.type.mapping: >
-          MaterialReservationCommand:com.veteroch4k.factory_service.model.commands.MaterialReservationCommand,
-          SignOrderCommand:com.veteroch4k.factory_service.model.commands.SignOrderCommand,
-          ToolReservationCommand:com.veteroch4k.factory_service.model.commands.ToolReservationCommand
-        spring.json.trusted.packages: "com.veteroch4k.factory_service.model.*"
+          MaterialReservationCommand:com.veteroch4k.factory_service.models.commands.MaterialReservationCommand,
+          SignOrderCommand:com.veteroch4k.factory_service.models.commands.SignOrderCommand,
+          ToolReservationCommand:com.veteroch4k.factory_service.models.commands.ToolReservationCommand
+        spring.json.trusted.packages: "com.veteroch4k.factory_service.models.*"
     consumer:
       value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       properties:
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
         spring.json.type.mapping: >
-          MaterialReservedEvent:com.veteroch4k.factory_service.model.events.MaterialReservedEvent,
-          OrderCreatedEvent:com.veteroch4k.factory_service.model.events.OrderCreatedEvent,
-          ToolReservedEvent:com.veteroch4k.factory_service.model.events.ToolReservedEvent
-        spring.json.trusted.packages: "com.veteroch4k.factory_service.model.*"
+          MaterialReservedEvent:com.veteroch4k.factory_service.models.events.MaterialReservedEvent,
+          OrderCreatedEvent:com.veteroch4k.factory_service.models.events.OrderCreatedEvent,
+          ToolReservedEvent:com.veteroch4k.factory_service.models.events.ToolReservedEvent
+        spring.json.trusted.packages: "com.veteroch4k.factory_service.models.*"
       auto-offset-reset: earliest
 
   datasource:
@@ -33,18 +25,25 @@ spring:
     password: ${DB_PASSWORD:root}
     driver-class-name: org.postgresql.Driver
 
+  sql:
+    init:
+      mode: never
 
   jpa:
+    show-sql: false
     hibernate:
       ddl-auto: validate
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
-    show-sql: true
+    properties:
+      hibernate:
+        default_schema: factory_service
 
   liquibase:
-    change-log: classpath:/db/changelog/db.migrations-master.yaml
     enabled: true
-
+    change-log: classpath:/db/changelog/db.migrations-master.yaml
+    default-schema: factory_service
+    liquibase-schema: factory_service
 
   security:
     oauth2:
@@ -59,8 +58,6 @@ spring:
             scope: openid
             authorization-grant-type: client_credentials
 
-
-
 server:
   forward-headers-strategy: framework
   port: 8083
@@ -73,6 +70,7 @@ resilience4j:
         wait-duration: 2s
         retry-exceptions:
           - feign.RetryableException
+          - feign.FeignException$FeignServerException
           - java.io.IOException
           - java.util.concurrent.TimeoutException
   circuitbreaker:

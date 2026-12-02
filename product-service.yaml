@@ -3,6 +3,7 @@ spring:
     enabled: true
     change-log: classpath:/db/changelog/db.migrations-master.yaml
     default-schema: product_service
+    liquibase-schema: product_service
 
   sql:
     init:
@@ -15,18 +16,15 @@ spring:
     driver-class-name: org.postgresql.Driver
 
   jpa:
-    show-sql: true
+    show-sql: false
     hibernate:
       ddl-auto: validate
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
     properties:
       hibernate:
-        format_sql: true
+        default_schema: product_service
 
 server:
   forward-headers-strategy: framework
   port: 8081
-
-
