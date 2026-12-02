@@ -29,7 +29,7 @@ spring:
                 - Path=/factory/**
               filters:
                 - StripPrefix=1
-    
+
             - id: order-service
               uri: lb://ORDER-SERVICE
               predicates:
@@ -43,21 +43,21 @@ spring:
                 - Path=/product/**
               filters:
                 - StripPrefix=1
-    
+
             - id: warehouse-service
               uri: lb://WAREHOUSE-SERVICE
               predicates:
                 - Path=/warehouse/**
               filters:
                 - StripPrefix=1
-    
+
             - id: toolwarehouse-service
               uri: lb://TOOLWAREHOUSE-SERVICE
               predicates:
                 - Path=/toolwarehouse/**
               filters:
                 - StripPrefix=1
-    
+
   security:
     oauth2:
       client:
@@ -75,7 +75,6 @@ spring:
             scope: openid, profile, email, roles
             authorization-grant-type: authorization_code
             redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
-
 
   data:
     redis:
@@ -104,12 +103,3 @@ springdoc:
         url: /warehouse/v3/api-docs
       - name: toolwarehouse-service
         url: /toolwarehouse/v3/api-docs
-
-logging:
-  level:
-    org.springframework.cloud.gateway: TRACE
-    org.springframework.http.server.reactive: DEBUG
-    org.springframework.web.reactive: DEBUG
-    reactor.ipc.netty: DEBUG
-    reactor.netty: DEBUG
-
